@@ -32,3 +32,23 @@
     display: none;
 }
 
+li.wc_payment_method[class*="payment_method_qenta_checkout_page_"] label img {
+    vertical-align: middle;
+    max-height: 28px;
+    width: auto;
+    margin-left: 8px;
+}
+
+li.wc_payment_method[class*="payment_method_qenta_checkout_page_"] input[type="radio"]:focus-visible {
+    outline: 2px solid var(--hobex-red);
+    outline-offset: 2px;
+}
+
+li.wc_payment_method[class*="payment_method_qenta_checkout_page_"] .wc-invoice-installment-form a {
+    color: var(--hobex-blue);
+}
+
+li.wc_payment_method[class*="payment_method_qenta_checkout_page_"] .wc-invoice-installment-form a:hover {
+    color: var(--hobex-blue-700);
+}
+

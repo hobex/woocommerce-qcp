@@ -1,0 +1,45 @@
+/**
+ * hobex Corporate Design (CD) — Official CSS Custom Properties
+ * Source: hobex Corporate-Design-Stylesheet (Stand 04/2025).
+ *
+ * Extended Red and Blue shade ramps are secondary colors for UI/UX and Web only.
+ * Primary brand surfaces and marks use --hobex-red (#d10107) and --hobex-blue (#516e88).
+ */
+:root {
+    /* Core brand palette */
+    --hobex-red: #d10107;
+    --hobex-blue: #516e88;
+    --hobex-gray-light: #b3b3b3;
+    --hobex-gray-dark: #333333;
+    --hobex-white: #ffffff;
+    --hobex-black: #000000;
+
+    /* UI/UX & Web Red scale (darkest -> lightest; 600 = primary hobex-rot) */
+    --hobex-red-900: #610003;
+    --hobex-red-800: #800004;
+    --hobex-red-700: #a90006;
+    --hobex-red-600: #d10107;
+    --hobex-red-500: #e72329;
+    --hobex-red-400: #ff5c62;
+    --hobex-red-300: #ff8f93;
+    --hobex-red-200: #ffbdbf;
+    --hobex-red-100: #ffe3e4;
+    --hobex-red-50: #fff5f5;
+
+    /* UI/UX & Web Blue scale (darkest -> lightest; 600 = primary hobex-blau) */
+    --hobex-blue-900: #1b3042;
+    --hobex-blue-800: #29435a;
+    --hobex-blue-700: #3c5871;
+    --hobex-blue-600: #516e88;
+    --hobex-blue-500: #6b859c;
+    --hobex-blue-400: #869cb0;
+    --hobex-blue-300: #a1b4c4;
+    --hobex-blue-200: #bbcad7;
+    --hobex-blue-100: #d4e0eb;
+    --hobex-blue-50: #e8f0f7;
+
+    /* Typography stacks */
+    --hobex-font-sans: 'Klavika', Arial, Helvetica, sans-serif;
+    --hobex-font-serif: 'PT Serif', Georgia, 'Times New Roman', serif;
+    --hobex-font-office: Arial, Helvetica, sans-serif;
+}

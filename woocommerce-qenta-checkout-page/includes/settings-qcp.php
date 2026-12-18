@@ -5,10 +5,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // set shop logo, if custom logo exists
-$logo = wp_get_attachment_image_src(get_theme_mod( 'custom_logo' ), 'full' );
-$logo_url = $logo[0];
-$logo_width = $logo[1];
-$logo_height = $logo[2];
+$logo        = wp_get_attachment_image_src( get_theme_mod( 'custom_logo' ), 'full' );
+$logo_url    = is_array( $logo ) ? $logo[0] : '';
+$logo_width  = is_array( $logo ) ? $logo[1] : 0;
+$logo_height = is_array( $logo ) ? $logo[2] : 0;
 
 /**
  * Settings for QentaCheckoutPage.
@@ -17,7 +17,7 @@ return array(
 	'basic_settings'           => array(
 		'title'       => __( 'Access data', 'woocommerce-qcp' ),
 		'type'        => 'title',
-		'description' => __( 'Enter access data for using Qenta Checkout Page.', 'woocommerce-qcp' ),
+		'description' => __( 'Enter access data for using hobex Checkout Page.', 'woocommerce-qcp' ),
 	),
 	'configuration'            => array(
 		'title'       => __( 'Configuration', 'woocommerce-qcp' ),
@@ -37,8 +37,8 @@ return array(
 		'title'       => __( 'Customer ID', 'woocommerce-qcp' ),
 		'type'        => 'text',
 		'default'     => 'D200001',
-		'description' => sprintf( __( 'Customer number you received from Qenta (customerId, i.e. D2#####). <a href="%s">More information</a>',
-			'woocommerce-qcp' ), 'https://guides.qenta.com/parameters/detailed-description/#customerId' ),
+		'description' => sprintf( __( 'Customer number you received from hobex (customerId, i.e. D2#####). <a href="%s">More information</a>',
+			'woocommerce-qcp' ), 'https://guides.hobex.at/parameters/detailed-description/#customerId' ),
 		'desc_tip'    => false
 	),
 	'shop_id'                  => array(
@@ -46,15 +46,15 @@ return array(
 		'type'        => 'text',
 		'default'     => '',
 		'description' => sprintf( __( 'Shop identifier in case of more than one shop. <a href="%s">More information</a>',
-			'woocommerce-qcp' ), 'https://guides.qenta.com/parameters/detailed-description/#shopId' ),
+			'woocommerce-qcp' ), 'https://guides.hobex.at/parameters/detailed-description/#shopId' ),
 		'desc_tip'    => false
 	),
 	'secret'                   => array(
 		'title'       => __( 'Secret', 'woocommerce-qcp' ),
 		'type'        => 'text',
 		'default'     => 'B8AKTPWBRMNBV455FG6M2DANE99WU2',
-		'description' => sprintf( __( 'String which you received from Qenta for signing and validating data to prove their authenticity. <a href="%s">More information</a>',
-			'woocommerce-qcp' ), 'https://guides.qenta.com/products/securing-your-online-shop/#secret' ),
+		'description' => sprintf( __( 'String which you received from hobex for signing and validating data to prove their authenticity. <a href="%s">More information</a>',
+			'woocommerce-qcp' ), 'https://guides.hobex.at/securing-online-shop/#secret' ),
 		'desc_tip'    => false
 	),
 	'service_url'              => array(
@@ -144,10 +144,7 @@ return array(
 		'title'       => __( 'URL to image on payment page', 'woocommerce-qcp' ),
 		'type'        => 'text',
 		'default'     => esc_url($logo_url),
-		'description' => __(
-			'Image Url for displaying an image on the Qenta Checkout Page (95x65 pixels preferred).',
-			'woocommerce-qcp'
-		),
+		'description' => __( 'Image URL for displaying an image on the hobex Checkout Page (95x65 pixels preferred).', 'woocommerce-qcp' ),
 		'desc_tip'    => false
 	),
 	'max_retries'              => array(
@@ -160,7 +157,7 @@ return array(
 	'display_text'             => array(
 		'title'       => __( 'Display text', 'woocommerce-qcp' ),
 		'type'        => 'text',
-		'description' => __( 'Display Text on the Qenta Checkout Page.', 'woocommerce-qcp' ),
+		'description' => __( 'Display text on the hobex Checkout Page.', 'woocommerce-qcp' ),
 		'desc_tip'    => false
 	),
 	'payolution_mid' => array(
@@ -174,7 +171,7 @@ return array(
 		'title' => __('payolution terms', 'woocommerce-qcp'),
 		'type' => 'checkbox',
 		'default' => 'no',
-		'description' => sprintf( __( 'Consumer must accept payolution terms during the checkout process. <a href="%s">More information</a>', 'woocommerce-qcp'), 'https://guides.qenta.com/payment-methods/payolution/' ),
+		'description' => sprintf( __( 'Consumer must accept payolution terms during the checkout process. <a href="%s">More information</a>', 'woocommerce-qcp'), 'https://guides.hobex.at/payment-methods/payolution/' ),
 		'desc_tip' => false,
 		'label' => __('Enable/Disable', 'woocommerce-qcp')
 	),
@@ -182,7 +179,7 @@ return array(
 		'type'    => 'checkbox',
 		'default' => 'no',
 		'title'   => __( 'Debug Log', 'woocommerce-qcp' ),
-		'description' => __( 'Log Qenta Checkout Page events.', 'woocommerce-qcp' ),
+		'description' => __( 'Log hobex Checkout Page events.', 'woocommerce-qcp' ),
 		'desc_tip' => false,
 		'label'   => __( 'Enable/Disable', 'woocommerce-qcp' )
 	),
@@ -229,8 +226,8 @@ return array(
 		'default'     => 'payolution',
 		'desc_tip'    => false,
 		'options'     => array(
-			'payolution'       => __( 'payolution', 'woocommerce-qcp' ),
-			'qenta'     => __( 'Qenta', 'woocommerce-qcp' )
+			'payolution' => __( 'payolution', 'woocommerce-qcp' ),
+			'qenta'      => __( 'hobex', 'woocommerce-qcp' )
 		)
 	),
 	'invoice_shipping' => array(

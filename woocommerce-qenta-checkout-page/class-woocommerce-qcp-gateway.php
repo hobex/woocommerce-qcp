@@ -11,7 +11,7 @@ require_once( WOOCOMMERCE_GATEWAY_QCP_BASEDIR . 'classes/class-woocommerce-qcp-c
 require_once( WOOCOMMERCE_GATEWAY_QCP_BASEDIR . 'classes/class-woocommerce-qcp-payments.php' );
 
 define( 'WOOCOMMERCE_GATEWAY_QCP_NAME', 'Woocommerce2_QentaCheckoutPage' );
-define( 'WOOCOMMERCE_GATEWAY_QCP_VERSION', '2.1.8' );
+define( 'WOOCOMMERCE_GATEWAY_QCP_VERSION', '2.2.0' );
 define( 'WOOCOMMERCE_GATEWAY_QCP_WINDOWNAME', 'QentaCheckoutPageFrame' );
 define( 'WOOCOMMERCE_GATEWAY_QCP_TABLE_NAME', 'woocommerce_qcp_transaction' );
 
@@ -42,11 +42,11 @@ class WC_Gateway_QCP extends WC_Payment_Gateway {
 
 	function __construct() {
 		$this->id                 = 'qenta_checkout_page';
-		$this->icon               = WOOCOMMERCE_GATEWAY_QCP_URL . 'assets/images/qenta.png';
+		$this->icon               = WOOCOMMERCE_GATEWAY_QCP_URL . 'assets/images/hobex.png';
 		$this->has_fields         = true;
-		$this->method_title       = __( 'Qenta Checkout Page', 'woocommerce-qcp' );
+		$this->method_title       = __( 'hobex Checkout Page', 'woocommerce-qcp' );
 		$this->method_description = __(
-			"Qenta is a popular payment service provider (PSP) and has connections with over 20 national and international currencies. ",
+			'Austrian payment service provider connecting your online store reliably with payment methods and banking partners.',
 			'woocommerce-qcp'
 		);
 
@@ -60,7 +60,7 @@ class WC_Gateway_QCP extends WC_Payment_Gateway {
 		$this->_config = new WC_Gateway_QCP_Config($this->settings);
 		$this->_payments = new WC_Gateway_QCP_Payments($this->settings);
 
-		$this->title       = 'Qenta Checkout Page'; // frontend title
+		$this->title       = __( 'hobex Checkout Page', 'woocommerce-qcp' ); // frontend title
 		$this->debug       = $this->settings['debug'] == 'yes';
 		$this->use_iframe  = false;
 		$this->enabled = count( $this->get_enabled_paymenttypes(false ) ) > 0 ? "yes" : "no";
@@ -119,34 +119,44 @@ class WC_Gateway_QCP extends WC_Payment_Gateway {
 	 * @return void
 	 */
 	function admin_options() {
+		$ver           = rawurlencode( WOOCOMMERCE_GATEWAY_QCP_VERSION );
+		$cd_css_url    = esc_url( WOOCOMMERCE_GATEWAY_QCP_URL . 'assets/styles/hobex-cd.css?ver=' . $ver );
+		$admin_css_url = esc_url( WOOCOMMERCE_GATEWAY_QCP_URL . 'assets/styles/admin.css?ver=' . $ver );
+		$logo_svg_url  = esc_url( WOOCOMMERCE_GATEWAY_QCP_URL . 'assets/images/hobex-payment-systems.svg' );
 		?>
-        <h3><?php _e( 'Qenta Checkout Page', 'woocommerce-qcp' ); ?></h3>
-        <div class="woo-wcs-settings-header-wrapper" style="min-width: 200px; max-width: 800px;">
-            <img src="<?php echo plugins_url( 'woocommerce-qenta-checkout-page/assets/images/qenta-logo.png' ) ?>">
-            <p style="text-transform: uppercase;"><?php echo __( 'Qenta - Your Full Service Payment Provider - Comprehensive solutions from one single source',
-					'woocommerce-qcp' ); ?></p>
-
-            <p><?php echo __( 'Qenta is one of the world´s leading providers of outsourcing and white label solutions for electronic payment transactions.',
-					'woocommerce-qcp' ); ?></p>
-
-            <p><?php echo __( 'As independent provider of payment solutions, we accompany our customers along the entire business development. Our payment solutions are perfectly tailored to suit e-Commerce requirements and have made	us Austria´s leading payment service provider. Customization, competence, and commitment.',
-					'woocommerce-qcp' ); ?></p>
+        <link rel="stylesheet" type="text/css" href="<?php echo $cd_css_url; ?>">
+        <link rel="stylesheet" type="text/css" href="<?php echo $admin_css_url; ?>">
+        <div class="hobex-qcp-admin-header" role="region" aria-label="<?php echo esc_attr__( 'hobex Checkout Page', 'woocommerce-qcp' ); ?>">
+            <div class="hobex-qcp-admin-header__top">
+                <div class="hobex-qcp-admin-header__brand">
+                    <img
+                        class="hobex-qcp-admin-header__logo"
+                        src="<?php echo $logo_svg_url; ?>"
+                        alt="hobex Payment Systems"
+                        width="160"
+                        height="64"
+                    >
+                    <div class="hobex-qcp-admin-header__titles">
+                        <h2 class="hobex-qcp-admin-header__heading"><?php echo esc_html__( 'Checkout Page', 'woocommerce-qcp' ); ?></h2>
+                        <p class="hobex-qcp-admin-header__claim"><?php echo esc_html__( 'We are payment.', 'woocommerce-qcp' ); ?></p>
+                    </div>
+                </div>
+                <span class="hobex-qcp-admin-header__badge">v<?php echo esc_html( WOOCOMMERCE_GATEWAY_QCP_VERSION ); ?></span>
+            </div>
+            <div class="hobex-qcp-admin-header__links">
+                <a class="hobex-qcp-admin-header__link" href="https://www.hobex.at/" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'hobex Website', 'woocommerce-qcp' ); ?></a>
+                <a class="hobex-qcp-admin-header__link" href="mailto:office@hobex.at"><?php echo esc_html__( 'Contact hobex', 'woocommerce-qcp' ); ?></a>
+                <a class="hobex-qcp-admin-header__link" href="https://github.com/hobex/woocommerce-qcp" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Plugin Repository', 'woocommerce-qcp' ); ?></a>
+            </div>
         </div>
-        <hr/>
-        <style>
-        .form-table td {
-            padding:0px;
-        }
-        .form-table th {
-            padding:0px;
-        }
-        </style>
-        <table class="form-table">
-			<?php
-			// Generate the HTML For the settings form.
-			$this->generate_settings_html();
-			?>
-        </table>
+        <div class="hobex-qcp-settings-wrap">
+            <table class="form-table">
+				<?php
+				// Generate the HTML For the settings form.
+				$this->generate_settings_html();
+				?>
+            </table>
+        </div>
 		<?php
 	}
 
@@ -222,7 +232,7 @@ class WC_Gateway_QCP extends WC_Payment_Gateway {
 		$iframeUrl = $this->initiate_payment( $order, WC()->session->qenta_checkout_page_type, $birthday,
 			$financial_inst );
 		?>
-        <iframe src="<?php echo esc_url_raw($iframeUrl) ?>"
+        <iframe src="<?php echo esc_url($iframeUrl) ?>"
                 name="<?php echo esc_attr(WOOCOMMERCE_GATEWAY_QCP_WINDOWNAME) ?>" width="100%"
                 height="700px" border="0" frameborder="0">
             <p>Your browser does not support iframes.</p>
@@ -236,9 +246,9 @@ class WC_Gateway_QCP extends WC_Payment_Gateway {
 	 */
   function dispatch_callback()
   {
-      $ua = $_SERVER['HTTP_USER_AGENT'];
-      $aQpayUA = array('qpay','qenta');
-      // if user agent contains QENTA or QPAY, it's S2S request from qpay
+       $ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
+      $aQpayUA = array('qpay', 'qenta');
+      // if user agent contains QENTA, QPAY, it's S2S request from checkout server
       if(str_replace($aQpayUA, '', strtolower($ua)) !== strtolower($ua)) {
         print $this->confirm_request();
 
@@ -471,7 +481,8 @@ class WC_Gateway_QCP extends WC_Payment_Gateway {
                 changer.value = code;
             }
         </script>
-        <link rel="stylesheet" type="text/css" href="<?php echo esc_url_raw( WOOCOMMERCE_GATEWAY_QCP_URL ); ?>assets/styles/payment.css">
+        <link rel="stylesheet" type="text/css" href="<?php echo esc_url( WOOCOMMERCE_GATEWAY_QCP_URL . 'assets/styles/hobex-cd.css?ver=' . rawurlencode( WOOCOMMERCE_GATEWAY_QCP_VERSION ) ); ?>">
+        <link rel="stylesheet" type="text/css" href="<?php echo esc_url( WOOCOMMERCE_GATEWAY_QCP_URL . 'assets/styles/payment.css?ver=' . rawurlencode( WOOCOMMERCE_GATEWAY_QCP_VERSION ) ); ?>">
 		<?php
 		foreach ( $this->get_enabled_paymenttypes() as $type ) {
 			?>
@@ -488,7 +499,7 @@ class WC_Gateway_QCP extends WC_Payment_Gateway {
             <label for="payment_method_qenta_checkout_page_<?php echo esc_attr($type->code); ?>">
 				<?php
 				echo esc_html($type->label);
-				echo "<img src='" . esc_url_raw( $this->_payments->get_payment_icon($type->code) ) . "' alt='Qenta " . esc_html($type->label) . "'>";
+				echo "<img src='" . esc_url( $this->_payments->get_payment_icon($type->code) ) . "' alt='hobex " . esc_attr($type->label) . "'>";
 				?>
             </label>
         <div class="payment_box payment_method_qenta_checkout_page_<?php echo ( $this->_payments->has_payment_fields($type->code) ) ? esc_attr($type->code) : "" ?>" style="display:none;">
@@ -932,22 +943,11 @@ class WC_Gateway_QCP extends WC_Payment_Gateway {
 	 * @access protected
 	 */
 	protected function remove_old_payments() {
-		global $wpdb;
+		$option_array = get_option( 'woocommerce_qenta_checkout_page_settings', false );
 
-		$options      = $wpdb->get_var( "SELECT option_value FROM {$wpdb->prefix}options WHERE option_name='woocommerce_qenta_checkout_page_settings';" );
-		$option_array = unserialize( $options );
-
-		if ( ! empty( $option_array ) ) {
-			foreach ( $option_array as $k => $v ) {
-				switch ( $k ) {
-					case 'pt_elv':
-						unset( $option_array[ $k ] );
-						break;
-				}
-			}
+		if ( is_array( $option_array ) && array_key_exists( 'pt_elv', $option_array ) ) {
+			unset( $option_array['pt_elv'] );
+			update_option( 'woocommerce_qenta_checkout_page_settings', $option_array );
 		}
-		$options = serialize( $option_array );
-		$wpdb->update( $wpdb->prefix . 'options', array( 'option_value' => $options ),
-			array( 'option_name' => 'woocommerce_qenta_checkout_page_settings' ) );
 	}
 }

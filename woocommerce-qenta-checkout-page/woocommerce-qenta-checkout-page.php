@@ -3,13 +3,13 @@
  * @package Qenta Checkout Page
  */
 /*
-Plugin Name: Qenta Checkout Page
-Plugin URI: https://github.com/qenta-cee/woocommerce-qcp
-Description: Qenta is a popular payment service provider (PSP) and has connections with over 20 national and international currencies.
-Version: 2.1.8
-Author: Qenta
-Author URI: https://www.qenta.com/
-License: Proprietary
+Plugin Name: hobex Checkout Page
+Plugin URI: https://github.com/hobex/woocommerce-qcp
+Description: hobex Checkout Page connects your WooCommerce store with hobex Payment Systems for card payments and popular European payment methods.
+Version: 2.2.0
+Author: hobex
+Author URI: https://www.hobex.at/
+License: GPLv2 or later
 */
 
 /*

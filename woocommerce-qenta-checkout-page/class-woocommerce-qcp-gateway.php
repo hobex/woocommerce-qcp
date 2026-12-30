@@ -247,8 +247,8 @@ class WC_Gateway_QCP extends WC_Payment_Gateway {
   function dispatch_callback()
   {
        $ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
-      $aQpayUA = array('qpay', 'qenta');
-      // if user agent contains QENTA, QPAY, it's S2S request from checkout server
+      $aQpayUA = array('qpay', 'qenta', 'hobex');
+      // if user agent contains QENTA, QPAY, HOBEX it's S2S request from checkout server
       if(str_replace($aQpayUA, '', strtolower($ua)) !== strtolower($ua)) {
         print $this->confirm_request();
 
